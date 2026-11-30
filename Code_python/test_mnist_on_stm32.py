@@ -21,7 +21,6 @@ def synchronise_UART(serial_port):
             serial_port.read(1)
             break
 
-
 def send_inputs_to_STM32(inputs, serial_port):
     """
     Sends a numpy array of inputs to the STM32 microcontroller via a serial port.

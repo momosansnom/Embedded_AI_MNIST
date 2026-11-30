@@ -1,4 +1,4 @@
-# 2026-11-13T13:37:11.605758700
+# 2026-11-30T15:17:59.111192200
 import vitis
 
 client = vitis.create_client()
@@ -14,6 +14,26 @@ status = platform.build()
 
 comp.build()
 
+status = comp.clean()
+
+status = platform.build()
+
+comp.build()
+
+status = platform.build()
+
+status = platform.build()
+
+comp.build()
+
+status = comp.clean()
+
+status = platform.build()
+
+comp.build()
+
+status = comp.clean()
+
 status = platform.build()
 
 comp.build()
@@ -22,8 +42,51 @@ status = platform.build()
 
 comp.build()
 
-comp = client.get_component(name="app_aifes_arm")
-comp.set_app_config(key = "USER_INCLUDE_DIRECTORIES", values = ["../ip_user", "..", "../aifes", "../Inc", "los"])
+status = platform.build()
 
-comp.set_app_config(key = "USER_INCLUDE_DIRECTORIES", values = ["../ip_user", "..", "../aifes", "../Inc"])
+comp.build()
+
+status = platform.build()
+
+comp.build()
+
+status = comp.clean()
+
+status = platform.build()
+
+comp.build()
+
+status = comp.clean()
+
+status = platform.build()
+
+comp.build()
+
+status = platform.build()
+
+comp.build()
+
+status = platform.build()
+
+comp.build()
+
+status = platform.build()
+
+comp.build()
+
+status = platform.build()
+
+comp.build()
+
+status = platform.build()
+
+comp.build()
+
+status = platform.build()
+
+comp.build()
+
+status = platform.build()
+
+comp.build()
 

@@ -6,6 +6,7 @@
 /****************** Include Files ********************/
 #include "xil_types.h"
 #include "xstatus.h"
+#include "xil_io.h"
 
 #define MULT_FLOAT32_S00_AXI_SLV_REG0_OFFSET 0
 #define MULT_FLOAT32_S00_AXI_SLV_REG1_OFFSET 4
@@ -54,6 +55,8 @@
 #define MULT_FLOAT32_mReadReg(BaseAddress, RegOffset) \
     Xil_In32((BaseAddress) + (RegOffset))
 
+
+
 /************************** Function Prototypes ****************************/
 /**
  *
@@ -75,5 +78,15 @@
  *
  */
 XStatus MULT_FLOAT32_Reg_SelfTest(void * baseaddr_p);
+
+u32 MULT_FLOAT32_FloatToByte(float val);
+
+float MULT_FLOAT32_ByteToFloat(u32 val);
+
+void MULT_FLOAT32_Writevalues(u32 ADDR, float a,float b);
+
+float MULT_FLOAT32_ReadValue(u32 ADDR);
+
+float MULT_FLOAT32_Multiply(u32 ADDR, float a,float b);
 
 #endif // MULT_FLOAT32_H

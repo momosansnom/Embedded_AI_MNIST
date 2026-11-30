@@ -3,10 +3,10 @@
 # SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
 # IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
 # SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-# Start of session at: Thu Nov 12 16:12:53 2026
-# Process ID         : 44600
+# Start of session at: Fri Nov 13 13:27:46 2026
+# Process ID         : 9416
 # Current directory  : C:/Users/azert/Documents/Embedded_AI_MNIST/AifES/ip_repo
-# Command line       : vivado.exe -gui_launcher_event rodinguilauncherevent45476 C:\Users\azert\Documents\Embedded_AI_MNIST\AifES\ip_repo\edit_mult_float32_v1_0.xpr
+# Command line       : vivado.exe -gui_launcher_event rodinguilauncherevent28940 C:\Users\azert\Documents\Embedded_AI_MNIST\AifES\ip_repo\edit_mult_float32_v1_0.xpr
 # Log file           : C:/Users/azert/Documents/Embedded_AI_MNIST/AifES/ip_repo/vivado.log
 # Journal file       : C:/Users/azert/Documents/Embedded_AI_MNIST/AifES/ip_repo\vivado.jou
 # Running On         : HPV15
@@ -19,15 +19,12 @@
 # Host memory        : 16357 MB
 # Swap memory        : 24214 MB
 # Total Virtual      : 40571 MB
-# Available Virtual  : 12298 MB
+# Available Virtual  : 10340 MB
 #-----------------------------------------------------------
 start_gui
 open_project C:/Users/azert/Documents/Embedded_AI_MNIST/AifES/ip_repo/edit_mult_float32_v1_0.xpr
 update_compile_order -fileset sources_1
-ipx::open_ipxact_file C:/Users/azert/Documents/Embedded_AI_MNIST/AifES/ip_repo/mult_float32_1_0/component.xml
-set_property core_revision 2 [ipx::current_core]
-ipx::create_xgui_files [ipx::current_core]
-ipx::update_checksums [ipx::current_core]
-ipx::check_integrity [ipx::current_core]
-ipx::save_core [ipx::current_core]
-update_ip_catalog -rebuild -repo_path c:/Users/azert/Documents/Embedded_AI_MNIST/AifES/ip_repo/mult_float32_1_0
+set_property is_enabled true [get_files  C:/Users/azert/Documents/Embedded_AI_MNIST/AifES/ip_repo/edit_mult_float32_v1_0.srcs/sim_1/new/mult_float_tb.v]
+update_compile_order -fileset sim_1
+update_compile_order -fileset sim_1
+launch_simulation
