@@ -27,7 +27,7 @@ float MULT_FLOAT32_ReadValue(u32 ADDR){
 
 float MULT_FLOAT32_Multiply(u32 ADDR, float a,float b){
     MULT_FLOAT32_Writevalues(ADDR,a,b);
-    // INSERER ATTENTE
-    
+    // ATTENTE
+    while((MULT_FLOAT32_mReadReg(ADDR, MULT_FLOAT32_S00_AXI_SLV_REG3_OFFSET) & 0x01) == 0);
     return MULT_FLOAT32_ReadValue(ADDR);   
 }

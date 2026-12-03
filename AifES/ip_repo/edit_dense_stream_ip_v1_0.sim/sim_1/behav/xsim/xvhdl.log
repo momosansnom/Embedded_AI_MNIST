@@ -1,0 +1,4 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "c:/Users/azert/Documents/Embedded_AI_MNIST/AifES/ip_repo/dense_stream_ip_1_0/src/floating_point_add/sim/floating_point_add.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'floating_point_add'
+INFO: [VRFC 10-163] Analyzing VHDL file "c:/Users/azert/Documents/Embedded_AI_MNIST/AifES/ip_repo/dense_stream_ip_1_0/src/floating_point_mult/sim/floating_point_mult.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'floating_point_mult'

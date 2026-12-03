@@ -4,7 +4,7 @@ import serial
 import numpy as np
 
 #PORT = "/dev/tty.usbmodem1422303"
-PORT = "COM5"
+PORT = "COM6"
 Baudrate = 115200
 
 
