@@ -1,5 +1,0 @@
-vhdl xil_defaultlib  \
-"../../../../dense_stream_ip_1_0/src/floating_point_mult/sim/floating_point_mult.vhd" \
-
-# Do not sort compile order
-nosort
