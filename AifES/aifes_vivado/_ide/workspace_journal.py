@@ -1,4 +1,4 @@
-# 2026-11-30T15:17:59.111192200
+# 2026-12-04T08:51:58.432677500
 import vitis
 
 client = vitis.create_client()
@@ -10,83 +10,5 @@ status = platform.build()
 comp = client.get_component(name="app_aifes_arm")
 comp.build()
 
-status = platform.build()
-
-comp.build()
-
-status = comp.clean()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-status = platform.build()
-
-comp.build()
-
-status = comp.clean()
-
-status = platform.build()
-
-comp.build()
-
-status = comp.clean()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-comp.build()
-
-status = comp.clean()
-
-status = platform.build()
-
-comp.build()
-
-status = comp.clean()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-comp.build()
-
-status = platform.build()
-
-comp.build()
+vitis.dispose()
 

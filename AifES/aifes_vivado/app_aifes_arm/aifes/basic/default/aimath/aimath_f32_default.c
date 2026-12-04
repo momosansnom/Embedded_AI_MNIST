@@ -22,6 +22,10 @@
 #include "basic/default/aimath/aimath_f32_default.h"
 #include <float.h>
 
+// Rajout de l'ip
+#ifdef USE_MULT_IP#ifdef USE_MULT_IP
+#include "mult_float32.h"
+#endif
 
 AISTRING_STORAGE_WRAPPER(aistring_error_f32_linear_1, "[aimath_f32_default_linear] MatMul input shapes doesn't match.\n");
 AISTRING_STORAGE_WRAPPER(aistring_error_f32_linear_2, "[aimath_f32_default_linear] MatMul output shape doesn't match.\n");
@@ -56,7 +60,11 @@ void aimath_f32_default_linear(const aitensor_t *a, const aitensor_t *b, const a
 			sum = 0.0f;
 			for(k = 0; k < a->shape[1]; k++)
 			{
-				sum += a_data[i*a->shape[1] + k] * b_data[k*b->shape[1] + j];
+				#ifdef USE_MULT_IP
+					sum += MULT_FLOAT32_Multiply(XPAR_MULT_FLOAT32_0_BASEADDR,a_data[i*a->shape[1] + k],b_data[k*b->shape[1] + j]);
+				#else
+					sum += a_data[i*a->shape[1] + k] * b_data[k*b->shape[1] + j];
+				#endif
 			}
 			if(c != 0){
 				// Bias add

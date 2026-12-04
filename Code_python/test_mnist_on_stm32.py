@@ -2,7 +2,7 @@ import serial
 import numpy as np
 
 #PORT = "/dev/tty.usbmodem1422303"
-PORT = "COM5"
+PORT = "COM7"
 
 def synchronise_UART(serial_port):
     """
@@ -41,18 +41,20 @@ def send_inputs_to_STM32(inputs, serial_port):
 
 def read_output_from_STM32(serial_port):
     """
-    Reads 10 bytes from the given serial port and returns a list of float values obtained by dividing each byte by 255.
+    Reads 14 bytes from the given serial port and returns a list of float values obtained by dividing each byte by 255, along with the timestamp.
 
     Args:
-    serial_port: A serial port object.
+        serial_port (serial.Serial): The serial port object.
 
     Returns:
-    A list of float values obtained by dividing each byte by 255.
+        tuple: A tuple containing a list of float values and the timestamp in microseconds.
     """
-    output = serial_port.read(10)
-
-    float_values = [int(out)/255 for out in output]
-    return float_values
+    data = serial_port.read(14)          # 10 sorties uint8 + 4 octets de temps
+    if len(data) != 14:
+        raise TimeoutError(f"Reçu {len(data)} octets au lieu de 14")
+    float_values = [int(b) / 255 for b in data[:10]]
+    time_us = int.from_bytes(data[10:14], "little")
+    return float_values, time_us
 
 
 def evaluate_model_on_STM32(iterations, serial_port):
@@ -70,11 +72,12 @@ def evaluate_model_on_STM32(iterations, serial_port):
     for i in range(iterations):
         print(f"----- Iteration {i+1} -----")
         send_inputs_to_STM32(X_test[i], serial_port)
-        output = read_output_from_STM32(serial_port)
+        output, time_us = read_output_from_STM32(serial_port)
         if (np.argmax(output) == np.argmax(Y_test[i])):
             accuracy += 1 / iterations
         print(f"   Expected output: {Y_test[i]}")
         print(f"   Received output: {output}")
+        print(f"   Time: {time_us} us")
         print(f"----------------------- Accuracy: {accuracy:.2f}\n")
     return accuracy
 

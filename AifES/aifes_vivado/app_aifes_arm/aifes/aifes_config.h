@@ -25,6 +25,8 @@
 #ifndef AIFES_CONFIG
 #define AIFES_CONFIG
 
+//#define USE_MULT_IP   // Commenter cette ligne pour revenir à la version de base
+
 #include <stdbool.h>
 #define AIDEBUG_ENABLE_PRINTING /**< Enable printing to the console (switch off to save memory) */
 

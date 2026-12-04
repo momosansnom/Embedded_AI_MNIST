@@ -67,6 +67,15 @@ extern UART_HandleTypeDef huart2;
 #define CLASS_NUMBER 10
 
 void synchronize_UART(void);
+
+static uint32_t inference_time_us = 0;
+
+static void dwt_init(void)
+{
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+    DWT->CYCCNT = 0;
+    DWT->CTRL  |= DWT_CTRL_CYCCNTENA_Msk;
+}
 /* USER CODE END includes */
 
 /* IO buffers ----------------------------------------------------------------*/
@@ -212,15 +221,8 @@ void synchronize_UART(void)
 }
 
 int acquire_and_process_data(ai_i8 *data[])
-
 {
-
-    //
-
     // 1. Variables for data acquisition
-
-    //
-
     unsigned char tmp[BYTES_IN_FLOATS] = {0};
 
     int num_elements = sizeof(tmp) / sizeof(tmp[0]);
@@ -306,13 +308,9 @@ int post_process(ai_i8 *data[])
     //
 
     if (data == NULL)
-
     {
-
       printf("The output data is NULL.\n");
-
       return (1);
-
     }
 
     uint8_t *output = data;
@@ -351,27 +349,26 @@ int post_process(ai_i8 *data[])
 
     }
 
-    //
+	// Transmit the output data
 
-// Transmit the output data
+    uint8_t tx_buf[CLASS_NUMBER + 4];
+    memcpy(tx_buf, outs_uint8, CLASS_NUMBER);
+    memcpy(tx_buf + CLASS_NUMBER, &inference_time_us, 4);   // little-endian
 
-//
+    HAL_StatusTypeDef status = HAL_UART_Transmit(&huart2, tx_buf, sizeof(tx_buf), TIMEOUT);
+	// Check the return status of HAL_UART_Transmit
 
-HAL_StatusTypeDef status = HAL_UART_Transmit(&huart2, (uint8_t *)outs_uint8, sizeof(outs_uint8), TIMEOUT);
+	if (status != HAL_OK)
 
-// Check the return status of HAL_UART_Transmit
+	{
 
-if (status != HAL_OK)
+	printf("Failed to transmit data to UART. Error code: %d\n", status);
 
-{
+	return (1);
 
-printf("Failed to transmit data to UART. Error code: %d\n", status);
+	}
 
-return (1);
-
-}
-
-return 0;
+	return 0;
 
 }
 /* USER CODE END 2 */
@@ -384,6 +381,7 @@ void MX_X_CUBE_AI_Init(void)
   printf("\r\nTEMPLATE - initialization\r\n");
 
   ai_boostrap(data_activations0);
+  dwt_init();
     /* USER CODE END 5 */
 }
 
@@ -408,10 +406,13 @@ void MX_X_CUBE_AI_Process(void)
       res = acquire_and_process_data(in_data);
 
       /* 2 - process the data - call inference engine */
-
       if (res == 0)
-
-        res = ai_run();
+      {
+          uint32_t t0 = DWT->CYCCNT;
+          res = ai_run();
+          uint32_t cycles = DWT->CYCCNT - t0;
+          inference_time_us = cycles / (SystemCoreClock / 1000000U);
+      }
 
       /* 3- post-process the predictions */
 

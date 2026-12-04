@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    mnist_data_params.h
   * @author  AST Embedded Analytics Research Platform
-  * @date    2026-10-05T12:04:46+0200
+  * @date    2026-12-04T09:14:16+0100
   * @brief   AI Tool Automatic Code Generator for Embedded NN computing
   ******************************************************************************
   * Copyright (c) 2026 STMicroelectronics.
@@ -36,10 +36,10 @@
 
 
 #define AI_MNIST_DATA_WEIGHTS_SIZES \
-  { 607528, }
-#define AI_MNIST_DATA_WEIGHTS_SIZE         (607528)
+  { 448168, }
+#define AI_MNIST_DATA_WEIGHTS_SIZE         (448168)
 #define AI_MNIST_DATA_WEIGHTS_COUNT        (1)
-#define AI_MNIST_DATA_WEIGHT_1_SIZE        (607528)
+#define AI_MNIST_DATA_WEIGHT_1_SIZE        (448168)
 
 
 

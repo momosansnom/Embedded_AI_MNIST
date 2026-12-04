@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    mnist_data.h
   * @author  AST Embedded Analytics Research Platform
-  * @date    2026-10-05T12:04:46+0200
+  * @date    2026-12-04T09:14:16+0100
   * @brief   AI Tool Automatic Code Generator for Embedded NN computing
   ******************************************************************************
   * Copyright (c) 2026 STMicroelectronics.
@@ -32,7 +32,7 @@ AI_DEPRECATED
 AI_API_DECLARE_BEGIN
 
 
-extern const ai_u64 s_mnist_weights_array_u64[75941];
+extern const ai_u64 s_mnist_weights_array_u64[56021];
 
 
 

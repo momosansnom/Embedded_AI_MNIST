@@ -11,7 +11,7 @@
       },
       "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 153,
+      "id": 128,
       "intq": {},
       "is_param": true,
       "mpool_id": 1,
@@ -38,7 +38,7 @@
       },
       "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 129,
+      "id": 108,
       "intq": {},
       "is_param": false,
       "mpool_id": 0,
@@ -65,7 +65,7 @@
       },
       "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
       "format": "STAI_FORMAT_LUT8_FLOAT",
-      "id": 150,
+      "id": 125,
       "intq": {},
       "is_param": true,
       "mpool_id": 1,
@@ -94,21 +94,21 @@
       },
       "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 160,
+      "id": 135,
       "intq": {},
       "is_param": true,
       "mpool_id": 1,
       "name": "gemm_1_bias_array",
       "nbits": 32,
-      "offset_start": 536576,
+      "offset_start": 438272,
       "qmn": {},
       "shape": [
-        256
+        64
       ],
       "shape_map": [
         "CH"
       ],
-      "size_bytes": 1024
+      "size_bytes": 256
     },
     {
       "alignment": 4,
@@ -121,7 +121,7 @@
       },
       "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 133,
+      "id": 112,
       "intq": {},
       "is_param": false,
       "mpool_id": 0,
@@ -130,12 +130,12 @@
       "offset_start": 2048,
       "qmn": {},
       "shape": [
-        256
+        64
       ],
       "shape_map": [
         "CH"
       ],
-      "size_bytes": 1024
+      "size_bytes": 256
     },
     {
       "alignment": 4,
@@ -148,7 +148,7 @@
       },
       "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
       "format": "STAI_FORMAT_LUT8_FLOAT",
-      "id": 157,
+      "id": 132,
       "intq": {},
       "is_param": true,
       "mpool_id": 1,
@@ -157,91 +157,8 @@
       "offset_start": 404480,
       "qmn": {},
       "shape": [
-        256,
+        64,
         512
-      ],
-      "shape_map": [
-        "CH",
-        "CH_IN"
-      ],
-      "size_bytes": 132096
-    },
-    {
-      "alignment": 4,
-      "batch": 0,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 1,
-        "start": 0
-      },
-      "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
-      "format": "STAI_FORMAT_FLOAT",
-      "id": 167,
-      "intq": {},
-      "is_param": true,
-      "mpool_id": 1,
-      "name": "gemm_2_bias_array",
-      "nbits": 32,
-      "offset_start": 571392,
-      "qmn": {},
-      "shape": [
-        128
-      ],
-      "shape_map": [
-        "CH"
-      ],
-      "size_bytes": 512
-    },
-    {
-      "alignment": 4,
-      "batch": 0,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 14,
-        "start": 11
-      },
-      "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
-      "format": "STAI_FORMAT_FLOAT",
-      "id": 137,
-      "intq": {},
-      "is_param": false,
-      "mpool_id": 0,
-      "name": "gemm_2_output_array",
-      "nbits": 32,
-      "offset_start": 1024,
-      "qmn": {},
-      "shape": [
-        128
-      ],
-      "shape_map": [
-        "CH"
-      ],
-      "size_bytes": 512
-    },
-    {
-      "alignment": 4,
-      "batch": 0,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 1,
-        "start": 0
-      },
-      "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
-      "format": "STAI_FORMAT_LUT8_FLOAT",
-      "id": 164,
-      "intq": {},
-      "is_param": true,
-      "mpool_id": 1,
-      "name": "gemm_2_weights_array",
-      "nbits": 8,
-      "offset_start": 537600,
-      "qmn": {},
-      "shape": [
-        128,
-        256
       ],
       "shape_map": [
         "CH",
@@ -260,21 +177,104 @@
       },
       "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 173,
+      "id": 141,
+      "intq": {},
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "gemm_2_bias_array",
+      "nbits": 32,
+      "offset_start": 446720,
+      "qmn": {},
+      "shape": [
+        32
+      ],
+      "shape_map": [
+        "CH"
+      ],
+      "size_bytes": 128
+    },
+    {
+      "alignment": 4,
+      "batch": 0,
+      "channel_first": true,
+      "channel_last": true,
+      "epochs": {
+        "end": 14,
+        "start": 11
+      },
+      "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
+      "format": "STAI_FORMAT_FLOAT",
+      "id": 116,
+      "intq": {},
+      "is_param": false,
+      "mpool_id": 0,
+      "name": "gemm_2_output_array",
+      "nbits": 32,
+      "offset_start": 256,
+      "qmn": {},
+      "shape": [
+        32
+      ],
+      "shape_map": [
+        "CH"
+      ],
+      "size_bytes": 128
+    },
+    {
+      "alignment": 4,
+      "batch": 0,
+      "channel_first": true,
+      "channel_last": true,
+      "epochs": {
+        "end": 1,
+        "start": 0
+      },
+      "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
+      "format": "STAI_FORMAT_FLOAT",
+      "id": 138,
+      "intq": {},
+      "is_param": true,
+      "mpool_id": 1,
+      "name": "gemm_2_weights_array",
+      "nbits": 32,
+      "offset_start": 438528,
+      "qmn": {},
+      "shape": [
+        32,
+        64
+      ],
+      "shape_map": [
+        "CH",
+        "CH_IN"
+      ],
+      "size_bytes": 8192
+    },
+    {
+      "alignment": 4,
+      "batch": 0,
+      "channel_first": true,
+      "channel_last": true,
+      "epochs": {
+        "end": 1,
+        "start": 0
+      },
+      "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
+      "format": "STAI_FORMAT_FLOAT",
+      "id": 147,
       "intq": {},
       "is_param": true,
       "mpool_id": 1,
       "name": "gemm_3_bias_array",
       "nbits": 32,
-      "offset_start": 604672,
+      "offset_start": 448128,
       "qmn": {},
       "shape": [
-        64
+        10
       ],
       "shape_map": [
         "CH"
       ],
-      "size_bytes": 256
+      "size_bytes": 40
     },
     {
       "alignment": 4,
@@ -287,21 +287,21 @@
       },
       "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 141,
+      "id": 120,
       "intq": {},
       "is_param": false,
       "mpool_id": 0,
       "name": "gemm_3_output_array",
       "nbits": 32,
-      "offset_start": 512,
+      "offset_start": 128,
       "qmn": {},
       "shape": [
-        64
+        10
       ],
       "shape_map": [
         "CH"
       ],
-      "size_bytes": 256
+      "size_bytes": 40
     },
     {
       "alignment": 4,
@@ -314,106 +314,23 @@
       },
       "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 170,
+      "id": 144,
       "intq": {},
       "is_param": true,
       "mpool_id": 1,
       "name": "gemm_3_weights_array",
       "nbits": 32,
-      "offset_start": 571904,
-      "qmn": {},
-      "shape": [
-        64,
-        128
-      ],
-      "shape_map": [
-        "CH",
-        "CH_IN"
-      ],
-      "size_bytes": 32768
-    },
-    {
-      "alignment": 4,
-      "batch": 0,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 1,
-        "start": 0
-      },
-      "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
-      "format": "STAI_FORMAT_FLOAT",
-      "id": 179,
-      "intq": {},
-      "is_param": true,
-      "mpool_id": 1,
-      "name": "gemm_4_bias_array",
-      "nbits": 32,
-      "offset_start": 607488,
-      "qmn": {},
-      "shape": [
-        10
-      ],
-      "shape_map": [
-        "CH"
-      ],
-      "size_bytes": 40
-    },
-    {
-      "alignment": 4,
-      "batch": 0,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 22,
-        "start": 19
-      },
-      "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
-      "format": "STAI_FORMAT_FLOAT",
-      "id": 145,
-      "intq": {},
-      "is_param": false,
-      "mpool_id": 0,
-      "name": "gemm_4_output_array",
-      "nbits": 32,
-      "offset_start": 256,
-      "qmn": {},
-      "shape": [
-        10
-      ],
-      "shape_map": [
-        "CH"
-      ],
-      "size_bytes": 40
-    },
-    {
-      "alignment": 4,
-      "batch": 0,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 1,
-        "start": 0
-      },
-      "flags": "STAI_FLAG_WEIGHTS|STAI_FLAG_CONST|STAI_FLAG_PREALLOCATED",
-      "format": "STAI_FORMAT_FLOAT",
-      "id": 176,
-      "intq": {},
-      "is_param": true,
-      "mpool_id": 1,
-      "name": "gemm_4_weights_array",
-      "nbits": 32,
-      "offset_start": 604928,
+      "offset_start": 446848,
       "qmn": {},
       "shape": [
         10,
-        64
+        32
       ],
       "shape_map": [
         "CH",
         "CH_IN"
       ],
-      "size_bytes": 2560
+      "size_bytes": 1280
     },
     {
       "alignment": 4,
@@ -426,7 +343,7 @@
       },
       "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 131,
+      "id": 110,
       "intq": {},
       "is_param": false,
       "mpool_id": 0,
@@ -453,65 +370,11 @@
       },
       "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 135,
+      "id": 114,
       "intq": {},
       "is_param": false,
       "mpool_id": 0,
       "name": "nl_1_nl_output_array",
-      "nbits": 32,
-      "offset_start": 0,
-      "qmn": {},
-      "shape": [
-        256
-      ],
-      "shape_map": [
-        "CH"
-      ],
-      "size_bytes": 1024
-    },
-    {
-      "alignment": 4,
-      "batch": 0,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 16,
-        "start": 13
-      },
-      "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
-      "format": "STAI_FORMAT_FLOAT",
-      "id": 139,
-      "intq": {},
-      "is_param": false,
-      "mpool_id": 0,
-      "name": "nl_2_nl_output_array",
-      "nbits": 32,
-      "offset_start": 0,
-      "qmn": {},
-      "shape": [
-        128
-      ],
-      "shape_map": [
-        "CH"
-      ],
-      "size_bytes": 512
-    },
-    {
-      "alignment": 4,
-      "batch": 0,
-      "channel_first": true,
-      "channel_last": true,
-      "epochs": {
-        "end": 20,
-        "start": 17
-      },
-      "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
-      "format": "STAI_FORMAT_FLOAT",
-      "id": 143,
-      "intq": {},
-      "is_param": false,
-      "mpool_id": 0,
-      "name": "nl_3_nl_output_array",
       "nbits": 32,
       "offset_start": 0,
       "qmn": {},
@@ -529,16 +392,43 @@
       "channel_first": true,
       "channel_last": true,
       "epochs": {
-        "end": 23,
-        "start": 21
+        "end": 16,
+        "start": 13
       },
-      "flags": "STAI_FLAG_OUTPUTS|STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
+      "flags": "STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 147,
+      "id": 118,
       "intq": {},
       "is_param": false,
       "mpool_id": 0,
-      "name": "nl_5_output_array",
+      "name": "nl_2_nl_output_array",
+      "nbits": 32,
+      "offset_start": 0,
+      "qmn": {},
+      "shape": [
+        32
+      ],
+      "shape_map": [
+        "CH"
+      ],
+      "size_bytes": 128
+    },
+    {
+      "alignment": 4,
+      "batch": 0,
+      "channel_first": true,
+      "channel_last": true,
+      "epochs": {
+        "end": 19,
+        "start": 17
+      },
+      "flags": "STAI_FLAG_OUTPUTS|STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
+      "format": "STAI_FORMAT_FLOAT",
+      "id": 122,
+      "intq": {},
+      "is_param": false,
+      "mpool_id": 0,
+      "name": "nl_4_output_array",
       "nbits": 32,
       "offset_start": 0,
       "qmn": {},
@@ -561,11 +451,11 @@
       },
       "flags": "STAI_FLAG_INPUTS|STAI_FLAG_PREALLOCATED|STAI_FLAG_ACTIVATIONS",
       "format": "STAI_FORMAT_FLOAT",
-      "id": 127,
+      "id": 106,
       "intq": {},
       "is_param": false,
       "mpool_id": 0,
-      "name": "serving_default_input_layer0_output_array",
+      "name": "serving_default_input_10_output_array",
       "nbits": 32,
       "offset_start": 0,
       "qmn": {},
@@ -580,44 +470,44 @@
   ],
   "environment": {
     "generated_model": {
-      "generated_time": "2026-10-05T12:00:01+0200",
+      "generated_time": "2026-12-04T09:14:16+0100",
       "model_files": [
         {
           "name": "mnist_data_params.h",
-          "signature": "0x762645063052d3957644a80692116be8"
+          "signature": "0x79b4f2eec1a03aa119d1db7f9ad10734"
         },
         {
           "name": "mnist_data_params.c",
-          "signature": "0xc1483944faa777a0e7c67d534a75ae49"
+          "signature": "0x17733db7284483d9ab36cc6cfe378596"
         },
         {
           "name": "mnist_data.h",
-          "signature": "0xf4de7bc0952057a4fdc6bc71e61ace3a"
+          "signature": "0x509d03dd89304fcadee612dfb9cbfec6"
         },
         {
           "name": "mnist_data.c",
-          "signature": "0xc8f50f6d886d1683f36b164b74430b94"
+          "signature": "0x46b9f378f8926300966d876a35609a3f"
         },
         {
           "name": "mnist_config.h",
-          "signature": "0x25e0c5582beb8f6efad057a2f063a26e"
+          "signature": "0x675f027a7a902d8b0e06a2722b899d05"
         },
         {
           "name": "mnist.h",
-          "signature": "0xe6a157c47f581b6585b9387307c55063"
+          "signature": "0x86989591563e79391cae1db995d9cc32"
         },
         {
           "name": "mnist.c",
-          "signature": "0x8ae514c562b2d3415a318e09da42eafa"
+          "signature": "0xd2073591b2990d60e70c985a558146a0"
         }
       ],
       "name": "mnist"
     },
-    "network_signature": "0xf5efd95e465f25bd",
+    "network_signature": "0x9d5ad8ae8c4cf973",
     "test_name": "",
     "tools": [
       {
-        "arguments": "generate --target stm32l4 --name mnist -m C:/Users/azert/Documents/Embedded_AI_MNIST/STM32/data/5dense-mnist-10class-finetuned.tflite --compression low --verbosity 1 --workspace C:/Users/azert/AppData/Local/Temp/mxAI_workspace24487359952190012535194860102534417 --output C:/Users/azert/.stm32cubemx/mnist_output",
+        "arguments": "generate --target stm32l4 --name mnist -m C:/Users/azert/Documents/Embedded_AI_MNIST/Code_python/models/5dense-mnist-10class-finetuned.tflite --compression low --verbosity 1 --workspace C:/Users/azert/AppData/Local/Temp/mxAI_workspace1729509980975003657573141707171874 --output C:/Users/azert/.stm32cubemx/mnist_output",
         "environment": [
           "STATS_TYPE=X-CUBE-AI"
         ],
@@ -625,12 +515,12 @@
           "model_files": [
             {
               "name": "5dense-mnist-10class-finetuned.tflite",
-              "signature": "0xb02bb09a489190fff7dbc1ad2345a6cf"
+              "signature": "0x946edbdce976b2d12c8874ac6a0731b0"
             }
           ],
-          "n_params": 575050,
+          "n_params": 437162,
           "name": "node_5densemnist10classfinetuned",
-          "size": 2300200,
+          "size": 1748648,
           "type": "tflite"
         },
         "name": "ST.EdgeAI.Core",
@@ -642,13 +532,41 @@
     {
       "edges": [
         {
-          "buffer": 129,
+          "buffer": 108,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 10,
+            "port": 0
+          },
+          "id": 0,
+          "name": "n9-p0_n10-p0",
+          "start": {
+            "node_id": 9,
+            "port": 0
+          }
+        },
+        {
+          "buffer": 110,
+          "edge_kind": "EDGE_MEMORY",
+          "end": {
+            "node_id": 11,
+            "port": 0
+          },
+          "id": 1,
+          "name": "n10-p0_n11-p0",
+          "start": {
+            "node_id": 10,
+            "port": 0
+          }
+        },
+        {
+          "buffer": 112,
           "edge_kind": "EDGE_MEMORY",
           "end": {
             "node_id": 12,
             "port": 0
           },
-          "id": 0,
+          "id": 2,
           "name": "n11-p0_n12-p0",
           "start": {
             "node_id": 11,
@@ -656,13 +574,13 @@
           }
         },
         {
-          "buffer": 131,
+          "buffer": 114,
           "edge_kind": "EDGE_MEMORY",
           "end": {
             "node_id": 13,
             "port": 0
           },
-          "id": 1,
+          "id": 3,
           "name": "n12-p0_n13-p0",
           "start": {
             "node_id": 12,
@@ -670,13 +588,13 @@
           }
         },
         {
-          "buffer": 133,
+          "buffer": 116,
           "edge_kind": "EDGE_MEMORY",
           "end": {
             "node_id": 14,
             "port": 0
           },
-          "id": 2,
+          "id": 4,
           "name": "n13-p0_n14-p0",
           "start": {
             "node_id": 13,
@@ -684,13 +602,13 @@
           }
         },
         {
-          "buffer": 135,
+          "buffer": 118,
           "edge_kind": "EDGE_MEMORY",
           "end": {
             "node_id": 15,
             "port": 0
           },
-          "id": 3,
+          "id": 5,
           "name": "n14-p0_n15-p0",
           "start": {
             "node_id": 14,
@@ -698,79 +616,23 @@
           }
         },
         {
-          "buffer": 137,
+          "buffer": 120,
           "edge_kind": "EDGE_MEMORY",
           "end": {
             "node_id": 16,
-            "port": 0
-          },
-          "id": 4,
-          "name": "n15-p0_n16-p0",
-          "start": {
-            "node_id": 15,
-            "port": 0
-          }
-        },
-        {
-          "buffer": 139,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 17,
-            "port": 0
-          },
-          "id": 5,
-          "name": "n16-p0_n17-p0",
-          "start": {
-            "node_id": 16,
-            "port": 0
-          }
-        },
-        {
-          "buffer": 141,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 18,
             "port": 0
           },
           "id": 6,
-          "name": "n17-p0_n18-p0",
+          "name": "n15-p0_n16-p0",
           "start": {
-            "node_id": 17,
-            "port": 0
-          }
-        },
-        {
-          "buffer": 143,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 19,
-            "port": 0
-          },
-          "id": 7,
-          "name": "n18-p0_n19-p0",
-          "start": {
-            "node_id": 18,
-            "port": 0
-          }
-        },
-        {
-          "buffer": 145,
-          "edge_kind": "EDGE_MEMORY",
-          "end": {
-            "node_id": 20,
-            "port": 0
-          },
-          "id": 8,
-          "name": "n19-p0_n20-p0",
-          "start": {
-            "node_id": 19,
+            "node_id": 15,
             "port": 0
           }
         }
       ],
       "id": 0,
       "inputs": [
-        127
+        106
       ],
       "name": "node_5densemnist10classfinetuned",
       "nodes": [
@@ -781,11 +643,11 @@
             "use_bias": "True"
           },
           "description": "Dense",
-          "id": 11,
+          "id": 9,
           "inputs": [
-            127,
-            150,
-            153
+            106,
+            125,
+            128
           ],
           "macc": 401920,
           "mapping": "NODE_SW",
@@ -794,7 +656,59 @@
             "0"
           ],
           "outputs": [
-            129
+            108
+          ],
+          "scratchs": [],
+          "subgraph_nodes": [],
+          "sw_functions": [
+            "forward_dense"
+          ]
+        },
+        {
+          "attributes": {
+            "nonlinearity": "relu"
+          },
+          "description": "Nonlinearity",
+          "id": 10,
+          "inputs": [
+            108
+          ],
+          "macc": 512,
+          "mapping": "NODE_SW",
+          "name": "nl_0_nl",
+          "original_nodes": [
+            "0"
+          ],
+          "outputs": [
+            110
+          ],
+          "scratchs": [],
+          "subgraph_nodes": [],
+          "sw_functions": [
+            "forward_relu"
+          ]
+        },
+        {
+          "attributes": {
+            "compressed": "True",
+            "num_units": "64",
+            "use_bias": "True"
+          },
+          "description": "Dense",
+          "id": 11,
+          "inputs": [
+            110,
+            132,
+            135
+          ],
+          "macc": 32832,
+          "mapping": "NODE_SW",
+          "name": "gemm_1",
+          "original_nodes": [
+            "1"
+          ],
+          "outputs": [
+            112
           ],
           "scratchs": [],
           "subgraph_nodes": [],
@@ -809,16 +723,16 @@
           "description": "Nonlinearity",
           "id": 12,
           "inputs": [
-            129
+            112
           ],
-          "macc": 512,
+          "macc": 64,
           "mapping": "NODE_SW",
-          "name": "nl_0_nl",
+          "name": "nl_1_nl",
           "original_nodes": [
-            "0"
+            "1"
           ],
           "outputs": [
-            131
+            114
           ],
           "scratchs": [],
           "subgraph_nodes": [],
@@ -828,25 +742,24 @@
         },
         {
           "attributes": {
-            "compressed": "True",
-            "num_units": "256",
+            "num_units": "32",
             "use_bias": "True"
           },
           "description": "Dense",
           "id": 13,
           "inputs": [
-            131,
-            157,
-            160
+            114,
+            138,
+            141
           ],
-          "macc": 131328,
+          "macc": 2080,
           "mapping": "NODE_SW",
-          "name": "gemm_1",
+          "name": "gemm_2",
           "original_nodes": [
-            "1"
+            "2"
           ],
           "outputs": [
-            133
+            116
           ],
           "scratchs": [],
           "subgraph_nodes": [],
@@ -861,119 +774,16 @@
           "description": "Nonlinearity",
           "id": 14,
           "inputs": [
-            133
+            116
           ],
-          "macc": 256,
-          "mapping": "NODE_SW",
-          "name": "nl_1_nl",
-          "original_nodes": [
-            "1"
-          ],
-          "outputs": [
-            135
-          ],
-          "scratchs": [],
-          "subgraph_nodes": [],
-          "sw_functions": [
-            "forward_relu"
-          ]
-        },
-        {
-          "attributes": {
-            "compressed": "True",
-            "num_units": "128",
-            "use_bias": "True"
-          },
-          "description": "Dense",
-          "id": 15,
-          "inputs": [
-            135,
-            164,
-            167
-          ],
-          "macc": 32896,
-          "mapping": "NODE_SW",
-          "name": "gemm_2",
-          "original_nodes": [
-            "2"
-          ],
-          "outputs": [
-            137
-          ],
-          "scratchs": [],
-          "subgraph_nodes": [],
-          "sw_functions": [
-            "forward_dense"
-          ]
-        },
-        {
-          "attributes": {
-            "nonlinearity": "relu"
-          },
-          "description": "Nonlinearity",
-          "id": 16,
-          "inputs": [
-            137
-          ],
-          "macc": 128,
+          "macc": 32,
           "mapping": "NODE_SW",
           "name": "nl_2_nl",
           "original_nodes": [
             "2"
           ],
           "outputs": [
-            139
-          ],
-          "scratchs": [],
-          "subgraph_nodes": [],
-          "sw_functions": [
-            "forward_relu"
-          ]
-        },
-        {
-          "attributes": {
-            "num_units": "64",
-            "use_bias": "True"
-          },
-          "description": "Dense",
-          "id": 17,
-          "inputs": [
-            139,
-            170,
-            173
-          ],
-          "macc": 8256,
-          "mapping": "NODE_SW",
-          "name": "gemm_3",
-          "original_nodes": [
-            "3"
-          ],
-          "outputs": [
-            141
-          ],
-          "scratchs": [],
-          "subgraph_nodes": [],
-          "sw_functions": [
-            "forward_dense"
-          ]
-        },
-        {
-          "attributes": {
-            "nonlinearity": "relu"
-          },
-          "description": "Nonlinearity",
-          "id": 18,
-          "inputs": [
-            141
-          ],
-          "macc": 64,
-          "mapping": "NODE_SW",
-          "name": "nl_3_nl",
-          "original_nodes": [
-            "3"
-          ],
-          "outputs": [
-            143
+            118
           ],
           "scratchs": [],
           "subgraph_nodes": [],
@@ -987,20 +797,20 @@
             "use_bias": "True"
           },
           "description": "Dense",
-          "id": 19,
+          "id": 15,
           "inputs": [
-            143,
-            176,
-            179
+            118,
+            144,
+            147
           ],
-          "macc": 650,
+          "macc": 330,
           "mapping": "NODE_SW",
-          "name": "gemm_4",
+          "name": "gemm_3",
           "original_nodes": [
-            "4"
+            "3"
           ],
           "outputs": [
-            145
+            120
           ],
           "scratchs": [],
           "subgraph_nodes": [],
@@ -1015,18 +825,18 @@
             "orig_axis": "-1"
           },
           "description": "Nonlinearity",
-          "id": 20,
+          "id": 16,
           "inputs": [
-            145
+            120
           ],
           "macc": 150,
           "mapping": "NODE_SW",
-          "name": "nl_5",
+          "name": "nl_4",
           "original_nodes": [
-            "5"
+            "4"
           ],
           "outputs": [
-            147
+            122
           ],
           "scratchs": [],
           "subgraph_nodes": [],
@@ -1045,7 +855,7 @@
             "type": "FLOAT",
             "zero": []
           },
-          "name": "serving_default_input_layer0",
+          "name": "serving_default_input_10",
           "shape": [
             1,
             784
@@ -1066,7 +876,7 @@
             "type": "FLOAT",
             "zero": []
           },
-          "name": "nl_5",
+          "name": "nl_4",
           "shape": [
             1,
             10
@@ -1078,7 +888,7 @@
         }
       ],
       "outputs": [
-        147
+        122
       ]
     }
   ],
@@ -1089,13 +899,13 @@
       0,
       0
     ],
-    "kernel_flash": 11226,
-    "kernel_ram": 2980,
+    "kernel_flash": 10646,
+    "kernel_ram": 2484,
     "series": "stm32l4",
     "toolchain": "arm-none-eabi-gcc (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614",
     "toolchain_flash": 638,
     "toolchain_ram": 0,
-    "weights": 607528
+    "weights": 448168
   },
   "memory_pools": [
     {
@@ -1107,17 +917,15 @@
         "throughput": "LOW"
       },
       "buffers": [
-        127,
-        129,
-        131,
-        133,
-        135,
-        137,
-        139,
-        141,
-        143,
-        145,
-        147
+        106,
+        108,
+        110,
+        112,
+        114,
+        116,
+        118,
+        120,
+        122
       ],
       "id": 0,
       "name": "heap_overlay_pool",
@@ -1139,16 +947,14 @@
         "throughput": "UNDEF"
       },
       "buffers": [
-        150,
-        153,
-        157,
-        160,
-        164,
-        167,
-        170,
-        173,
-        176,
-        179
+        125,
+        128,
+        132,
+        135,
+        138,
+        141,
+        144,
+        147
       ],
       "id": 1,
       "name": "weights_array",
@@ -1157,7 +963,7 @@
       "rights": "ACC_READ",
       "size_bytes": -1,
       "subpools": [],
-      "used_size_bytes": 607528,
+      "used_size_bytes": 448168,
       "user_allocated": false,
       "virtual": false
     }

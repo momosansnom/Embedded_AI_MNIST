@@ -1,8 +1,9 @@
-../X-CUBE-AI/App/app_x-cube-ai.c:110:13:ai_log_err	2
-../X-CUBE-AI/App/app_x-cube-ai.c:123:12:ai_boostrap	4
-../X-CUBE-AI/App/app_x-cube-ai.c:166:12:ai_run	2
-../X-CUBE-AI/App/app_x-cube-ai.c:182:6:synchronize_UART	3
-../X-CUBE-AI/App/app_x-cube-ai.c:214:5:acquire_and_process_data	7
-../X-CUBE-AI/App/app_x-cube-ai.c:298:5:post_process	5
-../X-CUBE-AI/App/app_x-cube-ai.c:381:6:MX_X_CUBE_AI_Init	1
-../X-CUBE-AI/App/app_x-cube-ai.c:390:6:MX_X_CUBE_AI_Process	6
+../X-CUBE-AI/App/app_x-cube-ai.c:73:13:dwt_init	1
+../X-CUBE-AI/App/app_x-cube-ai.c:119:13:ai_log_err	2
+../X-CUBE-AI/App/app_x-cube-ai.c:132:12:ai_boostrap	4
+../X-CUBE-AI/App/app_x-cube-ai.c:175:12:ai_run	2
+../X-CUBE-AI/App/app_x-cube-ai.c:191:6:synchronize_UART	3
+../X-CUBE-AI/App/app_x-cube-ai.c:223:5:acquire_and_process_data	7
+../X-CUBE-AI/App/app_x-cube-ai.c:300:5:post_process	5
+../X-CUBE-AI/App/app_x-cube-ai.c:378:6:MX_X_CUBE_AI_Init	1
+../X-CUBE-AI/App/app_x-cube-ai.c:388:6:MX_X_CUBE_AI_Process	6

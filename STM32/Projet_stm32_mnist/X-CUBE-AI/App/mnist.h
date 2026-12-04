@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    mnist.h
   * @author  AST Embedded Analytics Research Platform
-  * @date    2026-10-05T12:04:46+0200
+  * @date    2026-12-04T09:14:16+0100
   * @brief   AI Tool Automatic Code Generator for Embedded NN computing
   ******************************************************************************
   * @attention
@@ -67,7 +67,7 @@ AI_DEPRECATED
 #define AI_MNIST_OUT_1_SIZE_BYTES  (40)
 
 /******************************************************************************/
-#define AI_MNIST_N_NODES (10)
+#define AI_MNIST_N_NODES (8)
 
 
 AI_API_DECLARE_BEGIN
