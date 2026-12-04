@@ -4,7 +4,7 @@ import serial
 import numpy as np
 
 #PORT = "/dev/tty.usbmodem1422303"
-PORT = "COM5"
+PORT = "COM6"
 Baudrate = 115200
 
 
@@ -22,7 +22,7 @@ def synchronise_UART(serial_port):
         None
     """
     old_timeout = serial_port.timeout
-    serial_port.timeout = 1.0                 # > 500 ms (délai de la carte), < 5 s
+    serial_port.timeout = 60                 # > 500 ms (délai de la carte), < 5 s
     serial_port.reset_input_buffer()
     while True:
         serial_port.write(b"\xAB")

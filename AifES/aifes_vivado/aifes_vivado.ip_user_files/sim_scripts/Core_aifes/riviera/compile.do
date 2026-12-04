@@ -92,11 +92,14 @@ vcom -work floating_point_v7_1_21 -93  -incr \
 
 vcom -work xil_defaultlib -93  -incr \
 "../../../bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/src/floating_point_0/sim/floating_point_0.vhd" \
+"../../../bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/2626/sim/floating_point_1.vhd" \
 
 vlog -work xil_defaultlib  -incr -v2k5 "+incdir+../../../../aifes_vivado.gen/sources_1/bd/Core_aifes/ipshared/ec67/hdl" "+incdir+../../../../aifes_vivado.gen/sources_1/bd/Core_aifes/ipshared/9a25/hdl" "+incdir+../../../../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" "+incdir+C:/AMDDesignTools/2025.2/Vivado/data/xilinx_vip/include" -l xilinx_vip -l xpm -l axi_infrastructure_v1_1_0 -l axi_vip_v1_1_22 -l processing_system7_vip_v1_0_24 -l xil_defaultlib -l xbip_utils_v3_0_15 -l axi_utils_v2_0_11 -l xbip_pipe_v3_0_11 -l xbip_dsp48_wrapper_v3_0_7 -l mult_gen_v12_0_24 -l floating_point_v7_1_21 -l proc_sys_reset_v5_0_17 -l generic_baseblocks_v2_1_2 -l fifo_generator_v13_2_14 -l axi_data_fifo_v2_1_36 -l axi_register_slice_v2_1_36 -l axi_protocol_converter_v2_1_37 \
-"../../../bd/Core_aifes/ipshared/08f0/hdl/mult_float32_slave_lite_v1_0_S00_AXI.v" \
-"../../../bd/Core_aifes/ipshared/08f0/hdl/mult_float32.v" \
-"../../../bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/sim/Core_aifes_mult_float32_0_0.v" \
+"../../../bd/Core_aifes/ipshared/256f/hdl/mult_float32.v" \
+
+vlog -work xil_defaultlib  -incr "+incdir+../../../../aifes_vivado.gen/sources_1/bd/Core_aifes/ipshared/ec67/hdl" "+incdir+../../../../aifes_vivado.gen/sources_1/bd/Core_aifes/ipshared/9a25/hdl" "+incdir+../../../../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" "+incdir+C:/AMDDesignTools/2025.2/Vivado/data/xilinx_vip/include" -l xilinx_vip -l xpm -l axi_infrastructure_v1_1_0 -l axi_vip_v1_1_22 -l processing_system7_vip_v1_0_24 -l xil_defaultlib -l xbip_utils_v3_0_15 -l axi_utils_v2_0_11 -l xbip_pipe_v3_0_11 -l xbip_dsp48_wrapper_v3_0_7 -l mult_gen_v12_0_24 -l floating_point_v7_1_21 -l proc_sys_reset_v5_0_17 -l generic_baseblocks_v2_1_2 -l fifo_generator_v13_2_14 -l axi_data_fifo_v2_1_36 -l axi_register_slice_v2_1_36 -l axi_protocol_converter_v2_1_37 \
+"../../../bd/Core_aifes/ipshared/256f/38d9/mult_float32_slave_lite_v1_0_S00_AXI.sv" \
+"../../../bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/sim/Core_aifes_mult_float32_0_0.sv" \
 
 vcom -work proc_sys_reset_v5_0_17 -93  -incr \
 "../../../../aifes_vivado.gen/sources_1/bd/Core_aifes/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd" \

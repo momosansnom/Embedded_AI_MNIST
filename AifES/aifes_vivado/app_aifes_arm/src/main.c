@@ -1,4 +1,3 @@
-
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include <stdio.h>
@@ -87,8 +86,15 @@ int main(void)
   //Init uart
   uart_init();
 
-  //Implementation de l'ip de multiplication
-  
+  //Implementation de l'ip de multiplication (test)
+/*#ifdef USE_MULT_IP
+  // Verifie que l'IP repond correctement avant de lancer l'inference.
+  // En cas d'echec : mauvais bitstream / .xsa pas a jour / mauvaise adresse.
+  if (MULT_FLOAT32_SelfTestMac(XPAR_MULT_FLOAT32_0_BASEADDR) != XST_SUCCESS) {
+    aiprint("\r\n ERREUR : l'IP mult_float32 (MAC) ne repond pas correctement\r\n");
+    while (1) {}
+  }
+#endif*/
 
   // Test Sans le script python
   /*error =  aifes_f32_fnn_create_model();

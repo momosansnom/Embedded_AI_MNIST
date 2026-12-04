@@ -630,7 +630,7 @@
       },
       "mult_float32_0": {
         "vlnv": "xilinx.com:user:mult_float32:1.0",
-        "ip_revision": "7",
+        "ip_revision": "9",
         "xci_name": "Core_aifes_mult_float32_0_0",
         "xci_path": "ip\\Core_aifes_mult_float32_0_0\\Core_aifes_mult_float32_0_0.xci",
         "inst_hier_path": "mult_float32_0",

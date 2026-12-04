@@ -89,11 +89,14 @@ vcom -work floating_point_v7_1_21  -93  \
 
 vcom -work xil_defaultlib  -93  \
 "../../../bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/src/floating_point_0/sim/floating_point_0.vhd" \
+"../../../bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/2626/sim/floating_point_1.vhd" \
 
 vlog -work xil_defaultlib  -incr -mfcu  "+incdir+../../../../aifes_vivado.gen/sources_1/bd/Core_aifes/ipshared/ec67/hdl" "+incdir+../../../../aifes_vivado.gen/sources_1/bd/Core_aifes/ipshared/9a25/hdl" "+incdir+../../../../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" "+incdir+C:/AMDDesignTools/2025.2/Vivado/data/xilinx_vip/include" \
-"../../../bd/Core_aifes/ipshared/08f0/hdl/mult_float32_slave_lite_v1_0_S00_AXI.v" \
-"../../../bd/Core_aifes/ipshared/08f0/hdl/mult_float32.v" \
-"../../../bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/sim/Core_aifes_mult_float32_0_0.v" \
+"../../../bd/Core_aifes/ipshared/256f/hdl/mult_float32.v" \
+
+vlog -work xil_defaultlib  -incr -mfcu  -sv -L axi_vip_v1_1_22 -L processing_system7_vip_v1_0_24 -L xilinx_vip "+incdir+../../../../aifes_vivado.gen/sources_1/bd/Core_aifes/ipshared/ec67/hdl" "+incdir+../../../../aifes_vivado.gen/sources_1/bd/Core_aifes/ipshared/9a25/hdl" "+incdir+../../../../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" "+incdir+C:/AMDDesignTools/2025.2/Vivado/data/xilinx_vip/include" \
+"../../../bd/Core_aifes/ipshared/256f/38d9/mult_float32_slave_lite_v1_0_S00_AXI.sv" \
+"../../../bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/sim/Core_aifes_mult_float32_0_0.sv" \
 
 vcom -work proc_sys_reset_v5_0_17  -93  \
 "../../../../aifes_vivado.gen/sources_1/bd/Core_aifes/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd" \

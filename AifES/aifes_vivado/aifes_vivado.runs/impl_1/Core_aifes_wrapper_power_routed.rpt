@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date             : Thu Nov 12 17:54:54 2026
+| Date             : Fri Dec  4 19:45:37 2026
 | Host             : HPV15 running 64-bit major release  (build 9200)
 | Command          : report_power -file Core_aifes_wrapper_power_routed.rpt -pb Core_aifes_wrapper_power_summary_routed.pb -rpx Core_aifes_wrapper_power_routed.rpx
 | Design           : Core_aifes_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 1.674        |
+| Total On-Chip Power (W)  | 1.678        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 1.536        |
+| Dynamic (W)              | 1.540        |
 | Device Static (W)        | 0.138        |
 | Effective TJA (C/W)      | 11.5         |
-| Max Ambient (C)          | 65.7         |
-| Junction Temperature (C) | 44.3         |
+| Max Ambient (C)          | 65.6         |
+| Junction Temperature (C) | 44.4         |
 | Confidence Level         | Medium       |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,18 +52,18 @@ Table of Contents
 +-------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
 +-------------------------+-----------+----------+-----------+-----------------+
-| Clocks                  |     0.004 |        3 |       --- |             --- |
-| Slice Logic             |     0.002 |     1624 |       --- |             --- |
-|   LUT as Logic          |     0.002 |      428 |     53200 |            0.80 |
-|   Register              |    <0.001 |      706 |    106400 |            0.66 |
-|   CARRY4                |    <0.001 |       21 |     13300 |            0.16 |
-|   LUT as Shift Register |    <0.001 |       72 |     17400 |            0.41 |
-|   Others                |     0.000 |      268 |       --- |             --- |
-| Signals                 |     0.002 |     1194 |       --- |             --- |
-| DSPs                    |     0.001 |        2 |       220 |            0.91 |
+| Clocks                  |     0.005 |        3 |       --- |             --- |
+| Slice Logic             |     0.003 |     2502 |       --- |             --- |
+|   LUT as Logic          |     0.002 |      650 |     53200 |            1.22 |
+|   Register              |    <0.001 |     1092 |    106400 |            1.03 |
+|   CARRY4                |    <0.001 |       44 |     13300 |            0.33 |
+|   LUT as Shift Register |    <0.001 |       80 |     17400 |            0.46 |
+|   Others                |     0.000 |      395 |       --- |             --- |
+| Signals                 |     0.004 |     1744 |       --- |             --- |
+| DSPs                    |     0.002 |        4 |       220 |            1.82 |
 | PS7                     |     1.527 |        1 |       --- |             --- |
 | Static Power            |     0.138 |          |           |                 |
-| Total                   |     1.674 |          |           |                 |
+| Total                   |     1.678 |          |           |                 |
 +-------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -73,7 +73,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.024 |       0.009 |      0.015 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.028 |       0.014 |      0.015 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.015 |       0.000 |      0.015 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -149,12 +149,12 @@ Table of Contents
 +--------------------------+-----------+
 | Name                     | Power (W) |
 +--------------------------+-----------+
-| Core_aifes_wrapper       |     1.536 |
-|   Core_aifes_i           |     1.536 |
+| Core_aifes_wrapper       |     1.540 |
+|   Core_aifes_i           |     1.540 |
 |     axi_interconnect_0   |     0.004 |
 |       s00_couplers       |     0.004 |
-|     mult_float32_0       |     0.004 |
-|       inst               |     0.004 |
+|     mult_float32_0       |     0.009 |
+|       inst               |     0.009 |
 |     processing_system7_0 |     1.527 |
 |       inst               |     1.527 |
 +--------------------------+-----------+

@@ -23,8 +23,12 @@
 #include <float.h>
 
 // Rajout de l'ip
-#ifdef USE_MULT_IP#ifdef USE_MULT_IP
-#include "mult_float32.h"
+// Rajout de l'ip (version MAC)
+#ifdef USE_MULT_IP
+#include "xparameters.h"   // pour XPAR_MULT_FLOAT32_0_BASEADDR
+// Chemin explicite vers src/ip_user/ : sinon le compilateur peut prendre le
+// mult_float32.h genere par Vitis dans le BSP (meme nom, sans MULT_FLOAT32_Dot)
+#include "../../../../ip_user/mult_float32.h"
 #endif
 
 AISTRING_STORAGE_WRAPPER(aistring_error_f32_linear_1, "[aimath_f32_default_linear] MatMul input shapes doesn't match.\n");
@@ -57,15 +61,19 @@ void aimath_f32_default_linear(const aitensor_t *a, const aitensor_t *b, const a
 	{
 		for(j = 0; j < b->shape[1]; j++)
 		{
+#ifdef USE_MULT_IP		
+			sum = MULT_FLOAT32_Dot(XPAR_MULT_FLOAT32_0_BASEADDR,
+			                       &a_data[i*a->shape[1]], 1,
+			                       &b_data[j], b->shape[1],
+			                       a->shape[1]);
+			(void) k;
+#else
 			sum = 0.0f;
 			for(k = 0; k < a->shape[1]; k++)
 			{
-				#ifdef USE_MULT_IP
-					sum += MULT_FLOAT32_Multiply(XPAR_MULT_FLOAT32_0_BASEADDR,a_data[i*a->shape[1] + k],b_data[k*b->shape[1] + j]);
-				#else
-					sum += a_data[i*a->shape[1] + k] * b_data[k*b->shape[1] + j];
-				#endif
+				sum += a_data[i*a->shape[1] + k] * b_data[k*b->shape[1] + j];
 			}
+#endif
 			if(c != 0){
 				// Bias add
 				sum += c_data[j];

@@ -2,7 +2,7 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
--- Date        : Thu Nov 12 17:51:27 2026
+-- Date        : Fri Dec  4 19:41:14 2026
 -- Host        : HPV15 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode synth_stub
 --               c:/Users/azert/Documents/Embedded_AI_MNIST/AifES/aifes_vivado/aifes_vivado.gen/sources_1/bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/Core_aifes_mult_float32_0_0_stub.vhdl
@@ -41,7 +41,7 @@ entity Core_aifes_mult_float32_0_0 is
   attribute CHECK_LICENSE_TYPE : string;
   attribute CHECK_LICENSE_TYPE of Core_aifes_mult_float32_0_0 : entity is "Core_aifes_mult_float32_0_0,mult_float32,{}";
   attribute CORE_GENERATION_INFO : string;
-  attribute CORE_GENERATION_INFO of Core_aifes_mult_float32_0_0 : entity is "Core_aifes_mult_float32_0_0,mult_float32,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=user,x_ipName=mult_float32,x_ipVersion=1.0,x_ipCoreRevision=7,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_S00_AXI_DATA_WIDTH=32,C_S00_AXI_ADDR_WIDTH=4}";
+  attribute CORE_GENERATION_INFO of Core_aifes_mult_float32_0_0 : entity is "Core_aifes_mult_float32_0_0,mult_float32,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=user,x_ipName=mult_float32,x_ipVersion=1.0,x_ipCoreRevision=9,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_S00_AXI_DATA_WIDTH=32,C_S00_AXI_ADDR_WIDTH=4}";
   attribute DowngradeIPIdentifiedWarnings : string;
   attribute DowngradeIPIdentifiedWarnings of Core_aifes_mult_float32_0_0 : entity is "yes";
 end Core_aifes_mult_float32_0_0;

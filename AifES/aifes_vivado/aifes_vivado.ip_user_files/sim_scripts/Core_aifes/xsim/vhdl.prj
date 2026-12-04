@@ -18,6 +18,7 @@ vhdl floating_point_v7_1_21  \
 
 vhdl xil_defaultlib  \
 "../../../bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/src/floating_point_0/sim/floating_point_0.vhd" \
+"../../../bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/2626/sim/floating_point_1.vhd" \
 "../../../bd/Core_aifes/ip/Core_aifes_rst_ps7_0_100M_0/sim/Core_aifes_rst_ps7_0_100M_0.vhd" \
 
 # Do not sort compile order

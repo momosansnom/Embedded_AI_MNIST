@@ -79,7 +79,7 @@ set_property ip_output_repo c:/Users/azert/Documents/Embedded_AI_MNIST/AifES/aif
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_ip -quiet c:/Users/azert/Documents/Embedded_AI_MNIST/AifES/aifes_vivado/aifes_vivado.srcs/sources_1/bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/Core_aifes_mult_float32_0_0.xci
+read_ip -quiet C:/Users/azert/Documents/Embedded_AI_MNIST/AifES/aifes_vivado/aifes_vivado.srcs/sources_1/bd/Core_aifes/ip/Core_aifes_mult_float32_0_0/Core_aifes_mult_float32_0_0.xci
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being

@@ -13,6 +13,12 @@
 #define MULT_FLOAT32_S00_AXI_SLV_REG2_OFFSET 8
 #define MULT_FLOAT32_S00_AXI_SLV_REG3_OFFSET 12
 
+#define MULT_FLOAT32_A_OFFSET       MULT_FLOAT32_S00_AXI_SLV_REG0_OFFSET  /* operande A                      */
+#define MULT_FLOAT32_B_OFFSET       MULT_FLOAT32_S00_AXI_SLV_REG1_OFFSET  /* ecriture => ACC += A*B          */
+#define MULT_FLOAT32_ACC_OFFSET     MULT_FLOAT32_S00_AXI_SLV_REG2_OFFSET  /* RW, ecrire 0 = remise a zero    */
+#define MULT_FLOAT32_STATUS_OFFSET  MULT_FLOAT32_S00_AXI_SLV_REG3_OFFSET  /* bit0 = BUSY, [31:16] = nb MAC   */
+
+#define MULT_FLOAT32_STATUS_BUSY    0x1U
 
 /**************************** Type Definitions *****************************/
 /**
@@ -83,10 +89,15 @@ u32 MULT_FLOAT32_FloatToByte(float val);
 
 float MULT_FLOAT32_ByteToFloat(u32 val);
 
-void MULT_FLOAT32_Writevalues(u32 ADDR, float a,float b);
+void  MULT_FLOAT32_ResetAcc(u32 ADDR);                 /* ACC = 0.0f                     */
+void  MULT_FLOAT32_Mac(u32 ADDR, float a, float b);    /* ACC += a*b (n'attend pas)      */
+float MULT_FLOAT32_ReadAcc(u32 ADDR);                  /* lit ACC (attend la fin du MAC) */
+u32   MULT_FLOAT32_GetMacCount(u32 ADDR);              /* nb de MAC depuis la RAZ        */
 
-float MULT_FLOAT32_ReadValue(u32 ADDR);
+float MULT_FLOAT32_Dot(u32 ADDR, const float *a, u32 stride_a, const float *b, u32 stride_b, u32 n);
 
-float MULT_FLOAT32_Multiply(u32 ADDR, float a,float b);
+float MULT_FLOAT32_Multiply(u32 ADDR, float a, float b);
+
+XStatus MULT_FLOAT32_SelfTestMac(u32 ADDR);
 
 #endif // MULT_FLOAT32_H
